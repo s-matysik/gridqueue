@@ -717,7 +717,7 @@ def geocode_frame(df, resolver, *, column: str = "location_text",
     if "coordinates" not in out.columns:
         out["coordinates"] = None
     src = out["coordinates"]
-    have = src.notna() & src.astype(str).str.strip().ne("") & ~overwrite
+    have = src.notna() & src.astype(str).str.strip().ne("") & (not overwrite)
     conf, acc_level, reason_, coords = [], [], [], []
     codes = out[station_code_column].fillna(False).astype(bool) \
         if station_code_column and station_code_column in out.columns else None
